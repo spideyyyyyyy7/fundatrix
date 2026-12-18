@@ -1,0 +1,129 @@
+<section id="sec-compare" class="hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="font-display font-extrabold text-white text-xl sm:text-2xl">Compare Evaluation &amp; Instant Funded Accounts</h2>
+          <p class="text-xs text-gray-400">Filter across all sizes ($5K–$200K), challenge steps, drawdown types, platforms, and payment methods.</p>
+        </div>
+        <button onclick="resetCompareFilters()" class="self-start sm:self-auto px-3 py-1.5 rounded-xl bg-cardBase border border-borderSubtle text-xs text-gray-300 hover:text-white">
+          Reset Filters
+        </button>
+      </div>
+
+      <!-- Multi-Filter Bar -->
+      <div class="bg-cardBase border border-borderSubtle rounded-2xl p-3.5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2.5">
+        <select id="cmpSize" onchange="renderCompareTables()" class="bg-slateDeep border border-borderSubtle rounded-xl px-2.5 py-2 text-xs text-white">
+          <option value="ALL">All Sizes</option>
+          <option value="5000">$5K</option>
+          <option value="10000">$10K</option>
+          <option value="25000">$25K</option>
+          <option value="50000">$50K</option>
+          <option value="100000">$100K</option>
+          <option value="150000">$150K</option>
+          <option value="200000">$200K</option>
+        </select>
+        <select id="cmpFirm" onchange="renderCompareTables()" class="bg-slateDeep border border-borderSubtle rounded-xl px-2.5 py-2 text-xs text-white">
+          <option value="ALL">All Prop Firms</option>
+        </select>
+        <select id="cmpCountry" onchange="renderCompareTables()" class="bg-slateDeep border border-borderSubtle rounded-xl px-2.5 py-2 text-xs text-white">
+          <option value="ALL">All Countries</option>
+          <option value="India">India Allowed</option>
+          <option value="United States">US Allowed</option>
+          <option value="Global">Global</option>
+        </select>
+        <select id="cmpSteps" onchange="renderCompareTables()" class="bg-slateDeep border border-borderSubtle rounded-xl px-2.5 py-2 text-xs text-white">
+          <option value="ALL">All Steps</option>
+          <option value="1-Step">1-Step</option>
+          <option value="2-Step">2-Step</option>
+          <option value="3-Step">3-Step</option>
+          <option value="Instant">Instant Funded</option>
+        </select>
+        <select id="cmpDrawdown" onchange="renderCompareTables()" class="bg-slateDeep border border-borderSubtle rounded-xl px-2.5 py-2 text-xs text-white">
+          <option value="ALL">All Drawdowns</option>
+          <option value="Balance-Based">Balance-Based</option>
+          <option value="Static">Static</option>
+          <option value="EOD Trailing">EOD Trailing</option>
+          <option value="Intraday Trailing">Intraday Trailing</option>
+        </select>
+        <select id="cmpPlatform" onchange="renderCompareTables()" class="bg-slateDeep border border-borderSubtle rounded-xl px-2.5 py-2 text-xs text-white">
+          <option value="ALL">All Platforms</option>
+          <option value="MT5">MT5</option>
+          <option value="MT4">MT4</option>
+          <option value="cTrader">cTrader</option>
+          <option value="TradeLocker">TradeLocker</option>
+          <option value="Tradovate">Tradovate</option>
+          <option value="Tradesea">Tradesea</option>
+          <option value="HyperProp">HyperProp</option>
+          <option value="WealthCharts">WealthCharts</option>
+          <option value="Rithmic">Rithmic</option>
+          <option value="TradingView">TradingView</option>
+          <option value="Quantower">Quantower</option>
+          <option value="DXTrade">DXTrade</option>
+          <option value="NinjaTrader">NinjaTrader</option>
+        </select>
+        <select id="cmpPayment" onchange="renderCompareTables()" class="bg-slateDeep border border-borderSubtle rounded-xl px-2.5 py-2 text-xs text-white">
+          <option value="ALL">All Payments</option>
+          <option value="Crypto / USDT">Crypto / USDT</option>
+          <option value="Card">Card</option>
+          <option value="UPI / Local">UPI / Local</option>
+        </select>
+      </div>
+
+      <!-- Side-by-Side Comparison Drawer -->
+      <div id="compareSelectionBar" class="hidden bg-emeraldBrand/10 border border-emeraldBrand/40 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+        <span id="compareSelectionText" class="text-xs font-bold text-emeraldBrand">0 plans selected for side-by-side comparison</span>
+        <div class="flex items-center gap-2">
+          <button onclick="openCompareDrawer()" class="px-3 py-1.5 rounded-xl bg-emeraldBrand text-obsidian font-bold text-xs">Compare Side-by-Side</button>
+          <button onclick="clearCompareSelection()" class="px-3 py-1.5 rounded-xl bg-slateDeep text-gray-300 text-xs">Clear</button>
+        </div>
+      </div>
+
+      <!-- Section A: Evaluation Challenges -->
+      <div class="bg-cardBase border border-borderSubtle rounded-2xl overflow-hidden">
+        <div class="px-4 py-3 bg-slateDeep border-b border-borderSubtle flex items-center justify-between">
+          <h3 class="font-display font-bold text-white text-sm sm:text-base">Section A: Evaluation Challenges (1-Step, 2-Step &amp; 3-Step)</h3>
+          <span id="evalCountBadge" class="text-xs font-mono text-emeraldBrand">0 Plans</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-borderSubtle text-[11px] font-mono uppercase text-gray-400 bg-obsidian/40">
+                <th class="p-3">Pick</th>
+                <th class="p-3">Prop Firm</th>
+                <th class="p-3">Size &amp; Steps</th>
+                <th class="p-3">Price (Reg / Code)</th>
+                <th class="p-3">Target / Loss</th>
+                <th class="p-3">Drawdown &amp; Split</th>
+                <th class="p-3">Platforms</th>
+                <th class="p-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="evalCompareBody" class="divide-y divide-borderSubtle/60"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Section B: Instant / Direct Funded Accounts -->
+      <div class="bg-cardBase border border-borderSubtle rounded-2xl overflow-hidden">
+        <div class="px-4 py-3 bg-slateDeep border-b border-borderSubtle flex items-center justify-between">
+          <h3 class="font-display font-bold text-white text-sm sm:text-base">Section B: Instant / Direct Funded Accounts</h3>
+          <span id="fundedCountBadge" class="text-xs font-mono text-cyanBrand">0 Plans</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-borderSubtle text-[11px] font-mono uppercase text-gray-400 bg-obsidian/40">
+                <th class="p-3">Pick</th>
+                <th class="p-3">Prop Firm</th>
+                <th class="p-3">Size &amp; Model</th>
+                <th class="p-3">Price (Reg / Code)</th>
+                <th class="p-3">Daily / Max Loss</th>
+                <th class="p-3">Drawdown &amp; Split</th>
+                <th class="p-3">Platforms</th>
+                <th class="p-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="fundedCompareBody" class="divide-y divide-borderSubtle/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>

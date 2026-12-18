@@ -1,0 +1,32 @@
+<section id="sec-news" class="hidden space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display font-extrabold text-white text-xl sm:text-2xl">Economic &amp; Forex News Calendar</h2>
+          <p class="text-xs text-gray-400">Monitor High Risk, Normal Risk, and Low Risk macro events before trading around prop firm news windows.</p>
+        </div>
+        <select id="newsRiskFilter" onchange="renderForexNews()" class="bg-cardBase border border-borderSubtle rounded-xl px-3 py-2 text-xs text-white">
+          <option value="ALL">All Risk Levels</option>
+          <option value="High Risk">🔴 High Risk Only</option>
+          <option value="Normal Risk">🟡 Normal Risk Only</option>
+          <option value="Low Risk">🟢 Low Risk Only</option>
+        </select>
+      </div>
+
+      <div class="bg-cardBase border border-borderSubtle rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-borderSubtle text-[11px] font-mono uppercase text-gray-400 bg-slateDeep">
+                <th class="p-3">Session / Window</th>
+                <th class="p-3">Currency</th>
+                <th class="p-3">Risk Level</th>
+                <th class="p-3">Economic Event</th>
+                <th class="p-3">Forecast / Prev</th>
+                <th class="p-3">Prop Firm Guidance</th>
+              </tr>
+            </thead>
+            <tbody id="forexNewsBody" class="divide-y divide-borderSubtle/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>

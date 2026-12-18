@@ -1,0 +1,35 @@
+<section id="sec-wallet" class="hidden space-y-5">
+      <div class="bg-cardBase border border-borderSubtle rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono text-emeraldBrand uppercase">Loyalty &amp; Referral Wallet</span>
+          <h2 id="walletUserTitle" class="font-display font-extrabold text-white text-xl mt-1">Trader Profile</h2>
+          <p id="walletUserMeta" class="text-xs text-gray-400 mt-0.5">Sign in to view your permanent Nickname and Points.</p>
+        </div>
+        <div class="text-left sm:text-right">
+          <span class="text-[11px] font-mono text-gray-400 block">AVAILABLE BALANCE</span>
+          <strong id="walletPointsTotal" class="font-mono font-extrabold text-2xl sm:text-3xl text-emeraldBrand">0 PTS</strong>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Claim Purchase Points -->
+        <div class="bg-cardBase border border-borderSubtle rounded-2xl p-5 space-y-3">
+          <h3 class="font-display font-bold text-white text-base">Claim Points From Prop Firm Purchase ($1 = 0.5 PTS)</h3>
+          <p class="text-xs text-gray-400">Enter your Prop Firm, Order ID, and exact USD paid using our partner code/link.</p>
+          <select id="claimFirmSelect" class="w-full bg-slateDeep border border-borderSubtle rounded-xl px-3 py-2 text-xs text-white"></select>
+          <div class="grid grid-cols-2 gap-3">
+            <input id="claimAmountInput" type="number" placeholder="Amount Paid ($ USD)" class="bg-slateDeep border border-borderSubtle rounded-xl px-3 py-2 text-xs text-white" />
+            <input id="claimOrderIdInput" type="text" placeholder="Order / Invoice ID" class="bg-slateDeep border border-borderSubtle rounded-xl px-3 py-2 text-xs text-white" />
+          </div>
+          <button onclick="submitPurchaseClaim()" class="w-full py-2.5 rounded-xl bg-emeraldBrand text-obsidian font-bold text-xs hover:bg-emerald-400 transition">
+            Submit Purchase Claim
+          </button>
+        </div>
+
+        <!-- Claim History -->
+        <div class="bg-cardBase border border-borderSubtle rounded-2xl p-5 space-y-3">
+          <h3 class="font-display font-bold text-white text-base">Recent Claims &amp; Redemptions</h3>
+          <div id="walletClaimsList" class="space-y-2 text-xs text-gray-400">No claims submitted yet.</div>
+        </div>
+      </div>
+    </section>
