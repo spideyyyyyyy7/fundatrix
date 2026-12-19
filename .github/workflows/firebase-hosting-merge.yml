@@ -12,5 +12,6 @@ jobs:
         with:
           repoToken: '${{ secrets.GITHUB_TOKEN }}'
           firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}'
+          entryPoint: fundatrix
           channelId: live
           projectId: fundatrix-c1c4a
